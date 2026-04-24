@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spice Garden – Authentic Indian Cuisine</title>
+  <style>
+    :root {
+      --orange: #ff6b35;
+      --orange-dark: #e85a22;
+      --orange-light: #fff4f0;
+      --white: #ffffff;
+      --dark: #1a1a1a;
+      --grey: #555;
+      --light-grey: #f9f9f9;
+      --border: #e0e0e0;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--dark);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    /* ── HEADER / NAV ── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--dark);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+
+    nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--orange);
+      letter-spacing: 1px;
+      text-decoration: none;
+    }
+
+    .logo span { color: var(--white); }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #ccc;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--orange); }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .cart-btn {
+      background: var(--orange);
+      color: var(--white);
+      border: none;
+      padding: 0.45rem 1rem;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+
+    .cart-btn:hover { background: var(--orange-dark); }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    /* ── CART PANEL ── */
+    #cart-panel {
+      display: none;
+      position: fixed;
+      top: 64px;
+      right: 1rem;
+      width: 320px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+      z-index: 200;
+      overflow: hidden;
+    }
+
+    #cart-panel.open { display: block; }
+
+    .cart-header {
+      background: var(--orange);
+      color: var(--white);
+      padding: 0.9rem 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .cart-close {
+      background: none;
+      border: none;
+      color: var(--white);
+      font-size: 1.3rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    #cart-items {
+      padding: 1rem 1.2rem;
+      max-height: 260px;
+      overflow-y: auto;
+      min-height: 60px;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    .cart-item:last-child { border-bottom: none; }
+
+    .cart-item-name { color: var(--dark); }
+    .cart-item-price { color: var(--orange); font-weight: 600; }
+
+    .cart-empty {
+      text-align: center;
+      color: #aaa;
+      padding: 1rem 0;
+      font-size: 0.9rem;
+    }
+
+    .cart-footer {
+      padding: 0.9rem 1.2rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cart-total {
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .cart-total span { color: var(--orange); }
+
+    .clear-btn {
+      background: none;
+      border: 1px solid var(--border);
+      color: var(--grey);
+      padding: 0.35rem 0.8rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      transition: all 0.2s;
+    }
+
+    .clear-btn:hover { border-color: var(--orange); color: var(--orange); }
+
+    /* ── HERO ── */
+    #home {
+      background: linear-gradient(135deg, #1a1a1a 0%, #2d1a0a 60%, #3d2010 100%);
+      min-height: 88vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4rem 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #home::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(255,107,53,0.15) 0%, transparent 70%);
+    }
+
+    .hero-content { position: relative; max-width: 700px; }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,107,53,0.2);
+      color: var(--orange);
+      border: 1px solid rgba(255,107,53,0.4);
+      padding: 0.3rem 1rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-content h1 {
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+
+    .hero-content h1 em {
+      font-style: normal;
+      color: var(--orange);
+    }
+
+    .hero-content p {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      color: #bbb;
+      margin-bottom: 2.2rem;
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    .btn-primary {
+      background: var(--orange);
+      color: var(--white);
+      padding: 0.85rem 2.2rem;
+      border: none;
+      border-radius: 30px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 4px 15px rgba(255,107,53,0.4);
+    }
+
+    .btn-primary:hover {
+      background: var(--orange-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(255,107,53,0.5);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      padding: 0.85rem 2.2rem;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-radius: 30px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--orange);
+      color: var(--orange);
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 5rem 1.5rem; }
+
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-title h2 {
+      font-size: clamp(1.8rem, 4vw, 2.4rem);
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title p {
+      color: var(--grey);
+      font-size: 1.05rem;
+    }
+
+    .divider {
+      width: 50px;
+      height: 4px;
+      background: var(--orange);
+      border-radius: 2px;
+      margin: 0.8rem auto 0;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--orange-light); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .about-text h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 1rem;
+    }
+
+    .about-text p {
+      color: var(--grey);
+      margin-bottom: 1rem;
+      font-size: 1rem;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .stat {
+      text-align: center;
+      background: var(--white);
+      padding: 1.2rem 0.5rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .stat-num {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--orange);
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--grey);
+      margin-top: 0.2rem;
+    }
+
+    .about-img-block {
+      background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+      border-radius: 16px;
+      min-height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: 5rem;
+    }
+
+    /* ── MENU ── */
+    #menu { background: var(--white); }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .menu-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    }
+
+    .card-img {
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+    }
+
+    .card-img.bg1 { background: linear-gradient(135deg, #ffe8d6, #ffd4b8); }
+    .card-img.bg2 { background: linear-gradient(135deg, #fff3e0, #ffe082); }
+    .card-img.bg3 { background: linear-gradient(135deg, #fce4ec, #f8bbd9); }
+    .card-img.bg4 { background: linear-gradient(135deg, #e8f5e9, #c8e6c9); }
+    .card-img.bg5 { background: linear-gradient(135deg, #fff8e1, #ffecb3); }
+    .card-img.bg6 { background: linear-gradient(135deg, #f3e5f5, #e1bee7); }
+
+    .card-body { padding: 1.3rem; }
+
+    .card-body h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 0.3rem;
+    }
+
+    .card-desc {
+      font-size: 0.87rem;
+      color: var(--grey);
+      margin-bottom: 1rem;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .price {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--orange);
+    }
+
+    .add-btn {
+      background: var(--orange);
+      color: var(--white);
+      border: none;
+      padding: 0.5rem 1.1rem;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .add-btn:hover {
+      background: var(--orange-dark);
+      transform: scale(1.05);
+    }
+
+    .add-btn.added {
+      background: #4caf50;
+    }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--light-grey); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .contact-info h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 1.5rem;
+    }
+
+    .info-item {
+      display: flex;
+      gap: 0.9rem;
+      margin-bottom: 1.3rem;
+      align-items: flex-start;
+    }
+
+    .info-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--orange);
+      color: var(--white);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .info-text strong {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--grey);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.2rem;
+    }
+
+    .info-text span {
+      color: var(--dark);
+      font-size: 0.95rem;
+    }
+
+    .contact-form-wrap {
+      background: var(--white);
+      padding: 2rem;
+      border-radius: 14px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+
+    .contact-form-wrap h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--dark);
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group { margin-bottom: 1.2rem; }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--dark);
+      margin-bottom: 0.4rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      color: var(--dark);
+      background: var(--white);
+      transition: border-color 0.2s, box-shadow 0.2s;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--orange);
+      box-shadow: 0 0 0 3px rgba(255,107,53,0.12);
+    }
+
+    .form-group textarea { resize: vertical; min-height: 110px; }
+
+    .submit-btn {
+      width: 100%;
+      background: var(--orange);
+      color: var(--white);
+      border: none;
+      padding: 0.9rem;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .submit-btn:hover { background: var(--orange-dark); }
+
+    #thank-you {
+      display: none;
+      text-align: center;
+      padding: 2.5rem 1rem;
+    }
+
+    .ty-icon {
+      width: 64px;
+      height: 64px;
+      background: #e8f5e9;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      margin: 0 auto 1rem;
+    }
+
+    #thank-you h3 {
+      font-size: 1.4rem;
+      color: var(--dark);
+      margin-bottom: 0.5rem;
+    }
+
+    #thank-you p { color: var(--grey); font-size: 0.95rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      color: #aaa;
+      text-align: center;
+      padding: 2rem 1.5rem;
+      font-size: 0.9rem;
+    }
+
+    footer strong { color: var(--orange); }
+
+    footer .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      list-style: none;
+      margin-bottom: 1rem;
+    }
+
+    footer .footer-links a {
+      color: #aaa;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    footer .footer-links a:hover { color: var(--orange); }
+
+    /* ── MOBILE ── */
+    @media (max-width: 768px) {
+      .hamburger { display: flex; }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 64px;
+        left: 0;
+        right: 0;
+        background: var(--dark);
+        flex-direction: column;
+        gap: 0;
+        padding: 0.5rem 0;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      }
+
+      .nav-links.open { display: flex; }
+
+      .nav-links li a {
+        display: block;
+        padding: 0.85rem 1.5rem;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+      }
+
+      .about-grid { grid-template-columns: 1fr; }
+      .about-img-block { min-height: 180px; }
+
+      .contact-grid { grid-template-columns: 1fr; }
+
+      #cart-panel {
+        right: 0.5rem;
+        left: 0.5rem;
+        width: auto;
+      }
+
+      .about-stats { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 480px) {
+      section { padding: 3.5rem 1.2rem; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .about-stats { grid-template-columns: repeat(3, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── HEADER / NAV ── -->
+<header>
+  <nav>
+    <a href="#home" class="logo">Spice<span>Garden</span></a>
+
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <button class="cart-btn" onclick="toggleCart()">
+        🛒 Cart (<span id="cart-count">0</span>)
+      </button>
+      <button class="hamburger" id="hamburger" onclick="toggleNav()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<!-- ── CART PANEL ── -->
+<div id="cart-panel">
+  <div class="cart-header">
+    <span>Your Order</span>
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div id="cart-items">
+    <p class="cart-empty">Your cart is empty.</p>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total">Total: <span id="cart-total">$0.00</span></div>
+    <button class="clear-btn" onclick="clearCart()">Clear All</button>
+  </div>
+</div>
+
+<!-- ── HERO ── -->
+<section id="home">
+  <div class="hero-content">
+    <div class="hero-badge">&#x2728; Authentic Indian Cuisine</div>
+    <h1>A Taste of <em>India</em><br>Right in Your City</h1>
+    <p>Experience the rich flavors and aromatic spices of traditional Indian cooking, crafted with love and the finest ingredients.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="scrollToMenu()">Order Now</button>
+      <a href="#about" class="btn-outline">Learn More</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="container">
+    <div class="section-title">
+      <h2>Our Story</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <h3>Bringing the Heart of India to Your Table</h3>
+        <p>Founded in 2005, Spice Garden was born from a passion for authentic Indian flavors. Our chefs bring decades of culinary tradition, using hand-selected spices and time-honored recipes passed down through generations.</p>
+        <p>Every dish is prepared fresh to order, ensuring a dining experience that is both memorable and deeply satisfying. Whether you crave a creamy curry or a crisp tandoori bite, we have something for every palate.</p>
+        <div class="about-stats">
+          <div class="stat">
+            <div class="stat-num">20+</div>
+            <div class="stat-label">Years Open</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">50+</div>
+            <div class="stat-label">Menu Items</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">10k+</div>
+            <div class="stat-label">Happy Guests</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-img-block">🍛</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── MENU ── -->
+<section id="menu">
+  <div class="container">
+    <div class="section-title">
+      <h2>Our Menu</h2>
+      <p>Hand-picked favourites from our kitchen</p>
+      <div class="divider"></div>
+    </div>
+    <div class="menu-grid">
+
+      <div class="menu-card">
+        <div class="card-img bg1">🍗</div>
+        <div class="card-body">
+          <h3>Butter Chicken</h3>
+          <p class="card-desc">Tender chicken simmered in a rich, creamy tomato-butter sauce with aromatic spices.</p>
+          <div class="card-footer">
+            <span class="price">$14.99</span>
+            <button class="add-btn" onclick="addToCart(this, 'Butter Chicken', 14.99)">+ Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <div class="card-img bg2">🧀</div>
+        <div class="card-body">
+          <h3>Paneer Tikka</h3>
+          <p class="card-desc">Marinated cottage cheese cubes grilled in a tandoor oven with peppers and onions.</p>
+          <div class="card-footer">
+            <span class="price">$12.99</span>
+            <button class="add-btn" onclick="addToCart(this, 'Paneer Tikka', 12.99)">+ Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <div class="card-img bg3">🫓</div>
+        <div class="card-body">
+          <h3>Garlic Naan</h3>
+          <p class="card-desc">Soft, fluffy tandoor-baked flatbread brushed with garlic butter and fresh cilantro.</p>
+          <div class="card-footer">
+            <span class="price">$3.99</span>
+            <button class="add-btn" onclick="addToCart(this, 'Garlic Naan', 3.99)">+ Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <div class="card-img bg4">🍚</div>
+        <div class="card-body">
+          <h3>Biryani Rice</h3>
+          <p class="card-desc">Fragrant basmati rice slow-cooked with saffron, whole spices, and caramelised onions.</p>
+          <div class="card-footer">
+            <span class="price">$13.99</span>
+            <button class="add-btn" onclick="addToCart(this, 'Biryani Rice', 13.99)">+ Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <div class="card-img bg5">🥤</div>
+        <div class="card-body">
+          <h3>Mango Lassi</h3>
+          <p class="card-desc">Chilled blended yoghurt drink with sweet Alphonso mango pulp and a hint of cardamom.</p>
+          <div class="card-footer">
+            <span class="price">$4.99</span>
+            <button class="add-btn" onclick="addToCart(this, 'Mango Lassi', 4.99)">+ Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="menu-card">
+        <div class="card-img bg6">🍮</div>
+        <div class="card-body">
+          <h3>Gulab Jamun</h3>
+          <p class="card-desc">Soft milk-solid dumplings soaked in rose-flavoured sugar syrup. Served warm.</p>
+          <div class="card-footer">
+            <span class="price">$5.99</span>
+            <button class="add-btn" onclick="addToCart(this, 'Gulab Jamun', 5.99)">+ Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <div class="container">
+    <div class="section-title">
+      <h2>Get in Touch</h2>
+      <p>We'd love to hear from you</p>
+      <div class="divider"></div>
+    </div>
+    <div class="contact-grid">
+
+      <div class="contact-info">
+        <h3>Visit or Call Us</h3>
+
+        <div class="info-item">
+          <div class="info-icon">📍</div>
+          <div class="info-text">
+            <strong>Address</strong>
+            <span>42 Curry Lane, Flavour District<br>New York, NY 10001</span>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon">📞</div>
+          <div class="info-text">
+            <strong>Phone</strong>
+            <span>+1 (212) 555-0178</span>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon">📧</div>
+          <div class="info-text">
+            <strong>Email</strong>
+            <span>hello@spicegarden.com</span>
+          </div>
+        </div>
+
+        <div class="info-item">
+          <div class="info-icon">🕐</div>
+          <div class="info-text">
+            <strong>Hours</strong>
+            <span>Mon – Thu: 11am – 10pm<br>Fri – Sun: 11am – 11pm</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form-wrap">
+        <form id="contact-form" onsubmit="submitForm(event)">
+          <h3>Send Us a Message</h3>
+          <div class="form-group">
+            <label for="fname">Your Name</label>
+            <input type="text" id="fname" placeholder="e.g. Priya Sharma" required />
+          </div>
+          <div class="form-group">
+            <label for="femail">Email Address</label>
+            <input type="email" id="femail" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="fmessage">Message</label>
+            <textarea id="fmessage" placeholder="Tell us about a reservation, feedback, or anything else…" required></textarea>
+          </div>
+          <button type="submit" class="submit-btn">Send Message</button>
+        </form>
+
+        <div id="thank-you">
+          <div class="ty-icon">✅</div>
+          <h3>Thank You!</h3>
+          <p>Your message has been received. We'll get back to you within 24 hours.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <ul class="footer-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <p>&copy; 2024 <strong>Spice Garden</strong>. All rights reserved. Made with ❤️ and spice.</p>
+</footer>
+
+<script>
+  /* ── Cart State ── */
+  var cartItems = [];
+
+  function addToCart(btn, name, price) {
+    cartItems.push({ name: name, price: price });
+    renderCart();
+    btn.textContent = '✓ Added';
+    btn.classList.add('added');
+    setTimeout(function () {
+      btn.textContent = '+ Add to Cart';
+      btn.classList.remove('added');
+    }, 1200);
+    if (!document.getElementById('cart-panel').classList.contains('open')) {
+      toggleCart();
+    }
+  }
+
+  function renderCart() {
+    var listEl = document.getElementById('cart-items');
+    var countEl = document.getElementById('cart-count');
+    var totalEl = document.getElementById('cart-total');
+
+    countEl.textContent = cartItems.length;
+
+    if (cartItems.length === 0) {
+      listEl.innerHTML = '<p class="cart-empty">Your cart is empty.</p>';
+      totalEl.textContent = '$0.00';
+      return;
+    }
+
+    var total = 0;
+    var html = '';
+    cartItems.forEach(function (item) {
+      total += item.price;
+      html += '<div class="cart-item">'
+            + '<span class="cart-item-name">' + item.name + '</span>'
+            + '<span class="cart-item-price">$' + item.price.toFixed(2) + '</span>'
+            + '</div>';
+    });
+
+    listEl.innerHTML = html;
+    totalEl.textContent = '$' + total.toFixed(2);
+  }
+
+  function clearCart() {
+    cartItems = [];
+    renderCart();
+  }
+
+  function toggleCart() {
+    document.getElementById('cart-panel').classList.toggle('open');
+  }
+
+  /* ── Mobile Nav ── */
+  function toggleNav() {
+    document.getElementById('nav-links').classList.toggle('open');
+  }
+
+  /* Close nav when a link is clicked */
+  document.querySelectorAll('.nav-links a').forEach(function (link) {
+    link.addEventListener('click', function () {
+      document.getElementById('nav-links').classList.remove('open');
+    });
+  });
+
+  /* ── Order Now scroll ── */
+  function scrollToMenu() {
+    document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  /* ── Contact Form ── */
+  function submitForm(e) {
+    e.preventDefault();
+    document.getElementById('contact-form').style.display = 'none';
+    document.getElementById('thank-you').style.display = 'block';
+  }
+
+  /* ── Close cart on outside click ── */
+  document.addEventListener('click', function (e) {
+    var panel = document.getElementById('cart-panel');
+    var cartBtn = document.querySelector('.cart-btn');
+    if (panel.classList.contains('open') && !panel.contains(e.target) && !cartBtn.contains(e.target)) {
+      panel.classList.remove('open');
+    }
+  });
+</script>
+
+</body>
+</html>
